@@ -102,6 +102,9 @@ const META_EMULADOR: Record<string, MetaF> = {
     dica: 'A conta que tomou soft-block fica de fora do lote por essas horas (só tempo cura o teto).' },
   pausa_entre_contas: { label: 'Pausa entre contas (s)', cat: 'ritmo', tipo: 'range', sug: [90, 240],
     dica: 'Respiro entre uma conta e outra no lote — espalha a carga do aparelho.' },
+  // rounds (02/12): divide a meta por conta em N rodadas pela frota (suaviza o soft-block)
+  rounds: { label: 'Rounds (rodadas)', cat: 'limites', tipo: 'cap', sug: 2,
+    dica: 'Divide a meta por conta em N rodadas pela frota toda. Ex: 100 em 2 rounds = 50, a conta descansa (enquanto as outras rodam) e faz +50 — bem menos bloqueio. Desligado/1 = tudo de uma vez. Número quebrado o bot compensa.' },
   // dm followers
   max_dms_por_conta: { label: 'Máx. DMs por conta', cat: 'limites', tipo: 'cap', sug: 10,
     dica: 'Por run, contando só DM que saiu (pulado não gasta).' },
@@ -171,6 +174,7 @@ const META_BOT: Record<string, Record<string, Partial<MetaF>>> = {
     pausa_longa_cada: { label: 'Pausa longa a cada N follows', sug: 15 },
     pausa_longa: { sug: [30, 90] },
     delay_post: { sug: [120, 300] },
+    rounds: { dica: 'Divide o "Máx. follows por conta" em N rodadas pela frota. Ex: 100 em 2 rounds = 50, descansa enquanto as outras rodam e faz +50 — bem menos soft-block.' },
   },
   'dm-followers': {
     max_dms_hora: { dica: 'Contado pelas DMs que já saíram na última hora (o IG limita DM).' },
@@ -208,6 +212,7 @@ const META_BOT: Record<string, Record<string, Partial<MetaF>>> = {
       dica: 'De vez em quando sai, rola o feed e espera — quebra o padrão de rajada.' },
     pausa_longa: { sug: [90, 240] },
     pausa_entre_contas: { sug: [60, 180] },
+    rounds: { dica: 'Divide o "Máx. posts por conta" em N rodadas pela frota. Ex: 8 em 2 rounds = 4, descansa enquanto as outras rodam e faz +4 — menos bloqueio de curtida/repost.' },
   },
   'like-fallback': {
     stories: { label: 'Curtir os stories', cat: 'alvo', sug: true,
@@ -234,7 +239,7 @@ export const ESQUEMA_NOVO = new Set(['auto-follow', 'dm-followers', 'story-brech
 // campos de um modo NOVO (zerado), por bot
 export const CAMPOS_NOVO: Record<string, string[]> = {
   'auto-follow': [
-    'limite_follows_conta', 'max_posts_conta', 'teto_follows_lote', 'parar_lote_apos_softblocks',
+    'limite_follows_conta', 'rounds', 'max_posts_conta', 'teto_follows_lote', 'parar_lote_apos_softblocks',
     'cooldown_softblock_h', 'delay_follow', 'pausa_longa_cada', 'pausa_longa', 'delay_post', 'pausa_entre_contas',
   ],
   'dm-followers': [
@@ -251,7 +256,7 @@ export const CAMPOS_NOVO: Record<string, string[]> = {
     'prob_story', 'ver_explore', 'delay_scroll', 'delay_acao_ui', 'active_hours',
   ],
   'like-repost': [
-    'selecao', 'quantos_posts', 'curtir', 'repostar', 'max_posts_conta', 'max_acoes_dia',
+    'selecao', 'quantos_posts', 'curtir', 'repostar', 'max_posts_conta', 'rounds', 'max_acoes_dia',
     'resfriar_conta_h', 'delay_acao_ui', 'delay_post', 'pausa_longa_cada', 'pausa_longa',
     'pausa_entre_contas',
   ],

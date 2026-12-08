@@ -48,7 +48,6 @@ export function montarEntries(
     }
     return e
   }
-  for (const c of creds) ensure(c.usuario).senha = c.senha
   for (const a of contas) {
     const e = ensure(a.label)
     e.id = a.id
@@ -65,6 +64,13 @@ export function montarEntries(
     const e = ensure(u)
     e.emulLogada = true
     e.emulSessao = sess[u]
+  }
+  // a credencial local SÓ preenche a senha de uma linha que JÁ existe (backend/emulador) — nunca cria
+  // linha. Senão a lista divergia entre aparelhos, cada um com suas credenciais locais. O sync empurra
+  // toda credencial local pro backend (vira conta), então nenhuma conta some — e a lista fica igual nos dois.
+  for (const c of creds) {
+    const e = map.get(c.usuario.toLowerCase())
+    if (e) e.senha = c.senha
   }
   const lista = [...map.values()].sort((a, b) => cmpTexto(a.usuario, b.usuario))
   for (const e of lista) {

@@ -126,7 +126,6 @@ export function ContasIgScreen() {
       if (!e) { e = { usuario: u }; map.set(k, e); }
       return e;
     };
-    for (const c of creds) { ensure(c.usuario).senha = c.senha; }
     for (const a of contas ?? []) {
       const e = ensure(a.label);
       e.id = a.id; e.criadaEm = a.criada_em; e.pendente = a.pendente;
@@ -142,6 +141,10 @@ export function ContasIgScreen() {
       if (!ehUsername(u)) continue;
       const e = ensure(u); e.emulLogada = true; e.emulSessao = emulSess[u];
     }
+    // a credencial local SÓ preenche a senha de uma linha que JÁ existe (backend/emulador) — nunca cria
+    // linha, senão a lista divergia entre aparelhos (cada um com suas credenciais). O sync empurra toda
+    // credencial local pro backend, então nenhuma conta some e a lista fica igual nos dois.
+    for (const c of creds) { const e = map.get(c.usuario.toLowerCase()); if (e) e.senha = c.senha; }
     return [...map.values()].sort((a, b) => cmpTexto(a.usuario, b.usuario));
   }, [creds, contas, emul, emulSess]);
 

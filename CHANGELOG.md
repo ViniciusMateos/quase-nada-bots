@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do Quase Nada Bots ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
+## [2.12.0] — 2026-12-08
+
+### Adicionado
+- feat: lista de contas **igual no celular e no web** — a lista agora vem só do backend + emulador (fonte única); a credencial salva no aparelho só preenche a senha, não cria linha. Os dois dispositivos mostram exatamente as mesmas contas
+- feat: **rounds (rodadas)** no auto-follow e no like-repost — divide a meta por conta em N passadas pela frota inteira (cada conta descansa enquanto as outras rodam, suavizando o soft-block); campo "Rounds (rodadas)" no editor de modo (app e painel)
+
+### Manutenção
+- chore: OTA 127 e 128
+
 ## [2.11.0] — 2026-11-17
 
 ### Adicionado
